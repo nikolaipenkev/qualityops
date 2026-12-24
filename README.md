@@ -4,7 +4,7 @@
 
 ## Quick start
 
-Requires Node.js 24+ and Python 3 (for JUnit imports). No npm packages or external services are required.
+Requires Node.js 24+ and Python 3 (for JUnit imports). No npm packages or external services are required to run the app. On Windows, ensure `python` is on PATH (or set the `PYTHON` environment variable).
 
 ```sh
 npm test                    # execute the test suite
@@ -67,7 +67,7 @@ Node.js HTTP API, SQLite and vanilla browser JavaScript keep the first prototype
 
 ## Tests and verification
 
-Run `npm test` locally. CI workflow is provided to execute the same checks on pushes and pull requests. A CI configuration is not proof of a hosted pass; inspect GitHub Actions for the live result once published.
+Run `npm test` locally. CI also installs an isolated Playwright test dependency and Chromium to exercise the dashboard, report import, threshold edits, export, and a mobile viewport. A CI configuration is not proof of a hosted pass; inspect GitHub Actions for the live result once published.
 
 ## Roadmap
 

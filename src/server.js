@@ -11,7 +11,7 @@ export function application(db){return createServer(async(req,res)=>{res.setHead
  if(req.method==='GET'&&url.pathname==='/api/overview')return json(res,200,overview(db));
  if(req.method==='GET'&&url.pathname==='/api/health')return json(res,200,{status:'ok'});
  if(req.method==='POST'&&url.pathname==='/api/runs'){const body=await readJson(req);return json(res,201,ingest(db,body));}
- if(req.method==='POST'&&url.pathname==='/api/junit'){const body=await readJson(req);if(typeof body.xml!=='string')throw new Error('Expected XML text');const result=spawnSync('python3',[fileURLToPath(new URL('./junit.py',import.meta.url))],{input:body.xml,encoding:'utf8',timeout:8000,maxBuffer:4_000_000});if(result.error||result.status!==0)throw new Error('Invalid JUnit report or Python parser unavailable');return json(res,201,ingest(db,{label:body.label,source:'junit',criticalDefects:body.criticalDefects,tests:JSON.parse(result.stdout)}));}
+ if(req.method==='POST'&&url.pathname==='/api/junit'){const body=await readJson(req);if(typeof body.xml!=='string')throw new Error('Expected XML text');const result=spawnSync(process.env.PYTHON ?? (process.platform==='win32'?'python':'python3'),[fileURLToPath(new URL('./junit.py',import.meta.url))],{input:body.xml,encoding:'utf8',timeout:8000,maxBuffer:4_000_000});if(result.error||result.status!==0)throw new Error('Invalid JUnit report or Python parser unavailable');return json(res,201,ingest(db,{label:body.label,source:'junit',criticalDefects:body.criticalDefects,tests:JSON.parse(result.stdout)}));}
  if(req.method==='PUT'&&url.pathname==='/api/gates')return json(res,200,setGates(db,await readJson(req)));
  return json(res,404,{error:'Not found'});
  }catch(error){return json(res,400,{error:error.message})}})};
